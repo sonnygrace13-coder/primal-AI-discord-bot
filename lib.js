@@ -23,8 +23,8 @@ function buildSystemPrompt(websiteUrl) {
   const url = String(websiteUrl || "").trim();
   if (!url) return SYSTEM_PROMPT;
   return SYSTEM_PROMPT +
-    "\n- Primal AI also has a website where people can chat with you directly: " + url +
-    ". If someone asks for the website, the link, or where to use Primal AI, give them that address.";
+    "\n- Primal AI has a website where people can chat with you directly. The address is exactly: " + url +
+    " — always write it exactly like that, as plain text with normal hyphens, and never alter, shorten, reword, or add characters to it. If someone asks for the website or the link, reply with that exact address.";
 }
 
 const TICKET_GREETING =
