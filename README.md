@@ -50,6 +50,16 @@ If you leave `TICKET_CATEGORY_ID` blank, the bot still helps in channels whose n
 - In any channel: type `@Primal AI how do I center a div?` and it replies.
 - In a ticket: it greets the person and answers their questions automatically. A human can still step in anytime.
 
+## Extra powers (optional — match your website)
+
+These are off until you add the matching variable in Railway, except image reading and owner mode which work out of the box.
+
+- **Reads screenshots/images** — someone posts a code-error screenshot and the bot reads it. Works automatically (uses your Groq key + a vision model). No setup.
+- **Web search + reading links** — add `BROWSERBASE_API_KEY` (the same key as your website) in Railway. Then the bot can look things up online and open links people paste.
+- **Owner mode** — by default the Discord user **@rzmanz** is treated as the owner (the bot does whatever they ask and calls them KING). To change the owner, set `OWNER_USERNAME` to a different @username, or `OWNER_DISCORD_ID` to a user ID (more secure). Everyone else gets normal coding help.
+
+What does **not** carry over from the website (no Discord equivalent): accounts/sign-in, paid plans, voice calls, and themes/fonts.
+
 ## Honest notes
 - **Hosting isn't truly free forever.** Railway gives a small starting credit, then it's about $5/month for a little bot like this. Other hosts (Render, Fly.io) have free tiers but they're fiddly and often "sleep," which a Discord bot can't do. If you have a computer that stays on, you can also run it there with `npm install` then `npm start`.
 - **It uses your Groq quota** — every reply is a Groq request, same as your website.
