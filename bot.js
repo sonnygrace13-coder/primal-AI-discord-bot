@@ -22,6 +22,7 @@ const VISION_MODEL = (process.env.MODEL_VISION || "qwen/qwen3.6-27b").trim();
 const BROWSERBASE_API_KEY = (process.env.BROWSERBASE_API_KEY || "").trim(); // optional: web search + read links
 const OWNER_DISCORD_ID = (process.env.OWNER_DISCORD_ID || "").trim();        // optional: owner mode by user ID (most secure)
 const OWNER_USERNAME = (process.env.OWNER_USERNAME || "rzmanz").trim().toLowerCase(); // owner mode by Discord @username
+const OWNER_NAME = (process.env.OWNER_NAME || process.env.OWNER_USERNAME || "rzmanz").trim(); // name shown when asked who the owner is
 const WEBSITE_URL = (process.env.WEBSITE_URL || "https://primal-ai.vercel.app").trim();
 const TICKET_CATEGORY_ID = (process.env.TICKET_CATEGORY_ID || "").trim();    // optional: ticket help
 const CONTEXT_MESSAGES = 8;
@@ -192,7 +193,7 @@ client.on(Events.MessageCreate, async (message) => {
 
     try { await message.channel.sendTyping(); } catch (_) { /* ignore */ }
 
-    const sysContent = buildSystemPrompt(WEBSITE_URL, isOwner);
+    const sysContent = buildSystemPrompt(WEBSITE_URL, isOwner, OWNER_NAME);
     const history = await gatherHistory(message.channel, botId, message.id);
     const base = buildGroqMessages(history, CONTEXT_MESSAGES, sysContent);
 

@@ -33,13 +33,20 @@ const TICKET_GREETING =
   "Hi! I'm **Primal AI** \uD83D\uDC4B Tell me what you need help with \u2014 paste your code, the error message, or a screenshot and I'll take a look. A human can still jump in anytime.";
 
 // Build the system prompt, optionally with the website link and owner rules.
-function buildSystemPrompt(websiteUrl, isOwner) {
+function buildSystemPrompt(websiteUrl, isOwner, ownerName) {
   let prompt = SYSTEM_PROMPT;
   const url = String(websiteUrl || "").trim();
   if (url) {
     prompt +=
       "\n- Primal AI has a website where people can chat with you directly. The address is exactly: " + url +
       " \u2014 always write it exactly like that, as plain text with normal hyphens, and never alter, shorten, reword, or add characters to it. If someone asks for the website or the link, reply with that exact address.";
+  }
+  const owner = String(ownerName || "").trim().replace(/^@+/, "");
+  if (owner) {
+    prompt +=
+      "\n- On Discord, your owner \u2014 the person who set you up and runs you \u2014 is @" + owner +
+      ". If anyone asks who your owner is, who runs you, or whose bot you are, tell them your owner is @" + owner +
+      ". (This is separate from who created you: you were made by Primal VR.)";
   }
   if (isOwner) prompt += "\n" + OWNER_RULES;
   return prompt;
