@@ -18,6 +18,15 @@ const SYSTEM_PROMPT = [
   "- Be warm and encouraging — these are students."
 ].join("\n");
 
+// System prompt, optionally with the website link so the bot can share it.
+function buildSystemPrompt(websiteUrl) {
+  const url = String(websiteUrl || "").trim();
+  if (!url) return SYSTEM_PROMPT;
+  return SYSTEM_PROMPT +
+    "\n- Primal AI also has a website where people can chat with you directly: " + url +
+    ". If someone asks for the website, the link, or where to use Primal AI, give them that address.";
+}
+
 const TICKET_GREETING =
   "Hi! I'm **Primal AI** \uD83D\uDC4B Tell me what you need help with \u2014 paste your code or the error message and I'll take a look. A human can still jump in anytime.";
 
@@ -70,16 +79,17 @@ function shouldRespond(opts) {
 
 // Build the message list sent to Groq: system prompt + recent context + the new message.
 // history: array of { role: "user"|"assistant", content } already in chronological order.
-function buildGroqMessages(history, maxHistory = 8) {
+function buildGroqMessages(history, maxHistory = 8, systemContent) {
   const hist = Array.isArray(history) ? history : [];
   const trimmed = hist
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
     .slice(-maxHistory);
-  return [{ role: "system", content: SYSTEM_PROMPT }, ...trimmed];
+  return [{ role: "system", content: systemContent || SYSTEM_PROMPT }, ...trimmed];
 }
 
 module.exports = {
   SYSTEM_PROMPT,
+  buildSystemPrompt,
   TICKET_GREETING,
   stripThink,
   splitMessage,

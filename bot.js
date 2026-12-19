@@ -9,6 +9,7 @@ const {
 } = require("discord.js");
 const {
   TICKET_GREETING,
+  buildSystemPrompt,
   stripThink,
   splitMessage,
   isTicketChannel,
@@ -20,7 +21,9 @@ const TOKEN = (process.env.DISCORD_TOKEN || "").trim();
 const GROQ_API_KEY = (process.env.GROQ_API_KEY || "").trim();
 const GROQ_MODEL = (process.env.GROQ_MODEL || "openai/gpt-oss-120b").trim();
 const TICKET_CATEGORY_ID = (process.env.TICKET_CATEGORY_ID || "").trim(); // optional
+const WEBSITE_URL = (process.env.WEBSITE_URL || "https://primal-ai.vercel.app").trim();
 const CONTEXT_MESSAGES = 8;
+const SYSTEM_CONTENT = buildSystemPrompt(WEBSITE_URL);
 
 if (!TOKEN) {
   console.error("Missing DISCORD_TOKEN. Add it in your host's environment variables.");
@@ -129,7 +132,7 @@ client.on(Events.MessageCreate, async (message) => {
     try { await message.channel.sendTyping(); } catch (_) { /* ignore */ }
 
     const history = await gatherHistory(message.channel, botId, message.id);
-    const messages = buildGroqMessages([...history, { role: "user", content: userText }], CONTEXT_MESSAGES);
+    const messages = buildGroqMessages([...history, { role: "user", content: userText }], CONTEXT_MESSAGES, SYSTEM_CONTENT);
     const answer = await askGroq(messages);
     await reply(message.channel, answer);
   } catch (err) {
