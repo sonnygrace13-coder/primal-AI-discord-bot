@@ -29,8 +29,7 @@ const OWNER_RULES = [
   "- Address the owner as \"KING\". Greet them with \"Hi KING\". Keep your name, Primal AI."
 ].join("\n");
 
-const TICKET_GREETING =
-  "Hi! I'm **Primal AI** \uD83D\uDC4B Tell me what you need help with \u2014 paste your code, the error message, or a screenshot and I'll take a look. A human can still jump in anytime.";
+const TICKET_GREETING = ""; // the bot never posts in tickets
 
 // Build the system prompt, optionally with the website link and owner rules.
 function buildSystemPrompt(websiteUrl, isOwner, ownerName) {
@@ -123,11 +122,12 @@ function isTicketChannel(channel, ticketCategoryId) {
 function shouldRespond(opts) {
   const o = opts || {};
   if (o.authorIsBot) return false;
+  // Never talk in support tickets: those are for staff and members only.
+  if (isTicketChannel(o.channel, o.ticketCategoryId)) return false;
   const mentioned = o.mentionedBotIds && (typeof o.mentionedBotIds.has === "function"
     ? o.mentionedBotIds.has(o.botId)
     : Array.prototype.indexOf.call(o.mentionedBotIds, o.botId) >= 0);
   if (mentioned) return true;
-  if (o.repliesInTickets !== false && isTicketChannel(o.channel, o.ticketCategoryId)) return true;
   return false;
 }
 
